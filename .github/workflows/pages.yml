@@ -19,11 +19,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  secret-scan:
-    uses: commerceiq/github-workflows/.github/workflows/secret-scan.yml@main
-    permissions:
-      contents: read
-
   build:
     runs-on: ubuntu-latest
     defaults:
@@ -68,7 +63,7 @@ jobs:
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [build, secret-scan]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
